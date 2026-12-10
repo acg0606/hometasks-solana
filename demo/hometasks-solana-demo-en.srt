@@ -1,0 +1,78 @@
+1
+00:00:00,860 --> 00:00:05,140
+HomeTasks turns household chores into
+Solana rewards. This is our demo family on
+
+2
+00:00:05,220 --> 00:00:09,500
+Solana devnet: five members, each with
+their own test wallet. No real money here
+
+3
+00:00:09,580 --> 00:00:13,860
+— everything runs on test SOL.
+
+4
+00:00:18,800 --> 00:00:24,413
+Mom funds the family pot with one hundred
+reais. The app mints HTUSD, a demo token
+
+5
+00:00:24,493 --> 00:00:30,107
+that stands in for USDC, and sends it to
+the pot wallet. Both steps are real
+
+6
+00:00:30,187 --> 00:00:35,800
+transactions on devnet, and you can check
+each one on Solscan.
+
+7
+00:00:46,800 --> 00:00:51,773
+Mom creates a chore: wash the pots and
+pans, ten reais. Her daughter claims it,
+
+8
+00:00:51,853 --> 00:00:56,827
+does the work, and uploads a before photo
+and an after photo as proof. Only the
+
+9
+00:00:56,907 --> 00:01:01,880
+person who funded the task can approve it
+— and the payment is instant.
+
+10
+00:01:48,800 --> 00:01:53,360
+Ninety percent goes to whoever did the
+work, ten percent to the house pot. And
+
+11
+00:01:53,440 --> 00:01:58,000
+the daughter earns experience points and
+climbs the family leaderboard.
+
+12
+00:02:02,800 --> 00:02:07,880
+Each character becomes an NFT on devnet,
+and every finished chore earns a
+
+13
+00:02:07,960 --> 00:02:13,040
+collectible achievement badge — also an
+NFT, with its own Solscan link.
+
+14
+00:02:26,810 --> 00:02:31,517
+The money earned can be put to work in
+Solana DeFi options — simulated in this
+
+15
+00:02:31,597 --> 00:02:36,303
+demo, no real protocol involved. And
+everything is recorded in the history,
+
+16
+00:02:36,383 --> 00:02:41,090
+with links to the blockchain. HomeTasks:
+chore done, reward in the wallet.
