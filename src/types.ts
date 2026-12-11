@@ -14,12 +14,18 @@ export const ROLE_LABELS: Record<MemberRole, string> = {
   outro: 'Outro',
 };
 
+import type { AvatarTraits } from './lib/avatar';
+
 export interface Member {
   id: string;
   name: string;
   role: MemberRole;
-  /** Foto do personagem em data URL (opcional). */
+  /** Foto do personagem em data URL (opcional — quando existe, ela
+   *  aparece no lugar do avatar gerado). */
   photoDataUrl?: string;
+  /** Traços do avatar gerado do personagem (offline, só na interface).
+   *  Quando ausente, o avatar é gerado da carteira do membro. */
+  avatarTraits?: AvatarTraits;
   /** Chave pública da carteira temporária (devnet) do membro. */
   walletPublicKey: string;
   /** Chave secreta em base58 — SOMENTE para carteiras temporárias de demo.

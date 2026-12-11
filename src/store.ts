@@ -8,6 +8,7 @@ import { persist } from 'zustand/middleware';
 import type { AppState, HistoryEntry, Member, Pot, PotEvent, PriceCache, Task } from './types';
 import { generateDemoWallet } from './lib/solana';
 import { FALLBACK_PRICES } from './lib/prices';
+import { randomTraits } from './lib/avatar';
 
 export const STORAGE_KEY = 'hometasks-solana-v1';
 
@@ -133,12 +134,12 @@ export const useStore = create<Store>()(
         const filho = generateDemoWallet();
         const casa = generateDemoWallet();
         const members: Member[] = [
-          { id: 'demo-mae', name: 'Mãe', role: 'mae', walletPublicKey: mae.publicKey, walletSecretKeyBase58: mae.secretKeyBase58, xp: 120, level: 2, streak: 5 },
-          { id: 'demo-pai', name: 'Pai André', role: 'pai', walletPublicKey: pai.publicKey, walletSecretKeyBase58: pai.secretKeyBase58, xp: 80, level: 2, streak: 3 },
-          { id: 'demo-filha', name: 'Filha', role: 'filha', walletPublicKey: filha.publicKey, walletSecretKeyBase58: filha.secretKeyBase58, xp: 240, level: 3, streak: 7 },
-          { id: 'demo-filho', name: 'Filho', role: 'filho', walletPublicKey: filho.publicKey, walletSecretKeyBase58: filho.secretKeyBase58, xp: 45, level: 1, streak: 2 },
+          { id: 'demo-mae', name: 'Mãe', role: 'mae', walletPublicKey: mae.publicKey, walletSecretKeyBase58: mae.secretKeyBase58, xp: 120, level: 2, streak: 5, avatarTraits: randomTraits(11) },
+          { id: 'demo-pai', name: 'Pai André', role: 'pai', walletPublicKey: pai.publicKey, walletSecretKeyBase58: pai.secretKeyBase58, xp: 80, level: 2, streak: 3, avatarTraits: randomTraits(23) },
+          { id: 'demo-filha', name: 'Filha', role: 'filha', walletPublicKey: filha.publicKey, walletSecretKeyBase58: filha.secretKeyBase58, xp: 240, level: 3, streak: 7, avatarTraits: randomTraits(37) },
+          { id: 'demo-filho', name: 'Filho', role: 'filho', walletPublicKey: filho.publicKey, walletSecretKeyBase58: filho.secretKeyBase58, xp: 45, level: 1, streak: 2, avatarTraits: randomTraits(51) },
           // Membro "casa": representa o pote da casa (os 10% de cada pagamento).
-          { id: 'demo-casa', name: 'Pote da casa', role: 'casa', walletPublicKey: casa.publicKey, walletSecretKeyBase58: casa.secretKeyBase58, xp: 0, level: 1, streak: 0 },
+          { id: 'demo-casa', name: 'Pote da casa', role: 'casa', walletPublicKey: casa.publicKey, walletSecretKeyBase58: casa.secretKeyBase58, xp: 0, level: 1, streak: 0, avatarTraits: randomTraits(77) },
         ];
         const tasks: Task[] = [
           {
@@ -168,7 +169,10 @@ export const useStore = create<Store>()(
           members: [...s.members, ...members],
           tasks: [...s.tasks, ...tasks],
           pot: hadMembers ? s.pot : { balanceUSDC: 0, houseBalanceUSDC: 0 },
-          prices: { ...EMPTY_PRICES },
+          // Os preços NÃO são zerados aqui: semear a família não deve
+          // apagar a cotação ao vivo que o ticker já buscou (antes, o
+          // botão "Carregar família de exemplo" devolvia o ticker ao
+          // fallback por até 60 s, até o próximo refresh).
         }));
       },
     }),
