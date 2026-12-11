@@ -129,10 +129,104 @@ export interface Pot {
   houseBalanceUSDC: number;
 }
 
+// ---------------------------------------------------------------------------
+// Cofre da Casa — governança multisig em-app (demo) sobre o pote da casa.
+// ---------------------------------------------------------------------------
+
+/** Janela de votação de uma proposta do cofre: 12 horas (decisão do Andre). */
+export const VAULT_WINDOW_MS = 12 * 60 * 60 * 1000;
+
+export type VaultProposalKind = 'invest' | 'withdraw';
+/**
+ * Opções de investimento do cofre — catálogo pesquisado em 11 dez 2026
+ * (DefiLlama, Solana Compass, jup.ag, CoinGecko). Ver src/lib/vault.ts
+ * (VAULT_INVESTMENTS) para APY, TVL e risco de cada uma. Não inventar
+ * outras taxas: qualquer opção nova precisa de fonte e data.
+ */
+export type VaultInvestmentKind =
+  | 'lst-inf'
+  | 'lst-jitosol'
+  | 'lst-jupsol'
+  | 'lst-psol'
+  | 'lst-msol'
+  | 'native-staking'
+  | 'lend-jup-sol'
+  | 'lend-kamino-sol'
+  | 'lend-jup-usdc'
+  | 'lp-meteora'
+  | 'lp-orca'
+  | 'lp-raydium'
+  | 'jlp'
+  | 'buy-sol'
+  | 'buy-nft';
+export type VaultProposalStatus = 'pending' | 'approved' | 'executed' | 'expired';
+
+export interface VaultApproval {
+  memberId: string;
+  approvedAt: string;
+}
+
+/** Uma proposta do cofre: investir ou sacar fundos da casa. */
+export interface VaultProposal {
+  id: string;
+  kind: VaultProposalKind;
+  /** Título gerado na criação (ex.: "Investir 2,00 HTUSD em staking de SOL"). */
+  title: string;
+  proposerId: string;
+  proposerName: string;
+  createdAt: string;
+  /** Fim da janela de 12 h para aprovar. */
+  deadlineAt: string;
+  /** Snapshot dos membros com direito a voto na criação (sem o membro 'casa'). */
+  voterIds: string[];
+  /** O proponente já conta como aprovado; cada outro membro aprova uma vez. */
+  approvals: VaultApproval[];
+  status: VaultProposalStatus;
+  // Investimento
+  investmentKind?: VaultInvestmentKind;
+  /** Valor investido/sacado, em HTUSD. */
+  amountHTUSD?: number;
+  /** Coleção do NFT (só em buy-nft). */
+  nftCollection?: string;
+  // Saque
+  destinationMemberId?: string;
+  destinationMemberName?: string;
+  /** Motivo do saque (ex.: "pagar conta de luz"). */
+  reason?: string;
+  // Execução
+  executedAt?: string;
+  /** Assinatura da transferência na devnet (só em saques executados). */
+  executedTx?: string;
+  positionId?: string;
+  /** Erro da última tentativa de execução (saque aprovado sem executar). */
+  executionError?: string;
+}
+
+/** Uma posição do cofre criada por uma proposta de investimento executada. */
+export interface VaultPosition {
+  id: string;
+  proposalId: string;
+  kind: VaultInvestmentKind;
+  label: string;
+  /** Valor investido em HTUSD. */
+  investedHTUSD: number;
+  /** SOL comprado/travado (stake-sol e buy-sol). */
+  solAmount?: number;
+  /** Preço do SOL em USD na execução (cotação ao vivo do CoinGecko). */
+  entrySolUSD?: number;
+  /** APY anual de referência (stake-sol e lend-usdc). */
+  apy?: number | null;
+  /** Coleção do NFT (só em buy-nft). */
+  nftCollection?: string;
+  createdAt: string;
+  /** Todas as posições do cofre são simuladas nesta demo (ver README). */
+  simulated: true;
+}
+
 /** Registro de uma entrada/saída do pote (depósito, pagamento, repasse). */
 export interface PotEvent {
   id: string;
-  type: 'fund' | 'payout' | 'house';
+  type: 'fund' | 'payout' | 'house' | 'vault';
   /** Valor em HTUSD (USDC de demonstração). */
   amountHTUSD: number;
   /** Valor de referência em BRL na cotação do momento. */
@@ -165,4 +259,8 @@ export interface AppState {
   prices: PriceCache;
   /** Linha do tempo de eventos das tarefas (criação, conclusão, rejeição...). */
   history: HistoryEntry[];
+  /** Propostas do Cofre da Casa (governança multisig em-app). */
+  vaultProposals: VaultProposal[];
+  /** Posições de investimento do cofre (todas simuladas). */
+  vaultPositions: VaultPosition[];
 }

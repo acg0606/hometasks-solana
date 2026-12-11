@@ -5,7 +5,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AppState, HistoryEntry, Member, Pot, PotEvent, PriceCache, Task } from './types';
+import type { AppState, HistoryEntry, Member, Pot, PotEvent, PriceCache, Task, VaultPosition, VaultProposal } from './types';
 import { generateDemoWallet } from './lib/solana';
 import { FALLBACK_PRICES } from './lib/prices';
 import { randomTraits } from './lib/avatar';
@@ -30,6 +30,10 @@ interface Store extends AppState {
   addPotEvent: (event: Omit<PotEvent, 'id' | 'createdAt'>) => void;
   // Histórico de tarefas
   addHistoryEntry: (entry: Omit<HistoryEntry, 'id' | 'createdAt'>) => HistoryEntry;
+  // Cofre da Casa
+  addVaultProposal: (proposal: VaultProposal) => void;
+  updateVaultProposal: (id: string, patch: Partial<VaultProposal>) => void;
+  addVaultPosition: (position: VaultPosition) => void;
   // Preços
   setPrices: (prices: PriceCache) => void;
   // Utilidades
@@ -48,6 +52,8 @@ const initialState: AppState = {
   potEvents: [],
   prices: { ...EMPTY_PRICES },
   history: [],
+  vaultProposals: [],
+  vaultPositions: [],
 };
 
 export const useStore = create<Store>()(
@@ -119,6 +125,23 @@ export const useStore = create<Store>()(
       },
 
       setPrices: (prices) => set({ prices }),
+
+      addVaultProposal: (proposal) =>
+        set((s) => ({
+          vaultProposals: [proposal, ...s.vaultProposals].slice(0, 100),
+        })),
+
+      updateVaultProposal: (id, patch) =>
+        set((s) => ({
+          vaultProposals: s.vaultProposals.map((p) =>
+            p.id === id ? { ...p, ...patch } : p,
+          ),
+        })),
+
+      addVaultPosition: (position) =>
+        set((s) => ({
+          vaultPositions: [position, ...s.vaultPositions].slice(0, 100),
+        })),
 
       resetAll: () => set({ ...initialState }),
 
