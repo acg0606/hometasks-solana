@@ -9,6 +9,7 @@ import HomePage from './pages/Home';
 import FamilyPage from './pages/Family';
 import TasksPage from './pages/Tasks';
 import PotPage from './pages/Pot';
+import VaultPage from './pages/Vault';
 import CharactersPage from './pages/Characters';
 import DeFiPage from './pages/DeFi';
 import HistoryPage from './pages/History';
@@ -30,6 +31,7 @@ export default function App() {
                 <Route path="/familia" element={<FamilyPage />} />
                 <Route path="/tarefas" element={<TasksPage />} />
                 <Route path="/pote" element={<PotPage />} />
+                <Route path="/cofre" element={<VaultPage />} />
                 <Route path="/personagens" element={<CharactersPage />} />
                 <Route path="/defi" element={<DeFiPage />} />
                 <Route path="/historico" element={<HistoryPage />} />

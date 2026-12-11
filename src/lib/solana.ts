@@ -9,6 +9,22 @@ export const SOLANA_NETWORK = 'devnet' as const;
 export const SOLANA_RPC_URL =
   import.meta.env.VITE_SOLANA_RPC_URL ?? clusterApiUrl('devnet');
 
+/** Faucet web da Solana (devnet) — o caminho principal para SOL de teste. */
+export const FAUCET_URL = 'https://faucet.solana.com' as const;
+
+/**
+ * Mensagem de orientação para financiar uma carteira de teste: o
+ * airdrop automático do RPC está fechado (HTTP 410), então o SOL de
+ * teste vem do faucet web.
+ */
+export function faucetFundingMessage(publicKey: string): string {
+  return (
+    'O airdrop automático da devnet está fechado. Para financiar esta ' +
+    `carteira, copie o endereço ${publicKey}, cole em ${FAUCET_URL}, ` +
+    'peça 1 SOL de teste e volte aqui para atualizar o saldo.'
+  );
+}
+
 export function getConnection(): Connection {
   return new Connection(SOLANA_RPC_URL, 'confirmed');
 }
@@ -30,7 +46,16 @@ export function keypairFromSecretBase58(secretBase58: string): Keypair {
   return Keypair.fromSecretKey(decodeBase58(secretBase58));
 }
 
-/** Pede SOL de teste (airdrop) na devnet para uma carteira. */
+/**
+ * Pede SOL de teste (airdrop) na devnet para uma carteira.
+ *
+ * BEST-EFFORT APENAS: o faucet do RPC público da devnet está FECHADO
+ * (HTTP 410 "The RPC faucet is closed on this cluster. Request test SOL
+ * at https://faucet.solana.com"), então esta chamada falha na prática.
+ * O caminho principal para SOL de teste é o faucet web
+ * (FAUCET_URL) — ver `faucetFundingMessage()`. Mantida só como
+ * tentativa de último recurso, caso o RPC volte a aceitar airdrops.
+ */
 export async function requestDevnetAirdrop(
   publicKey: string,
   sol = 1,

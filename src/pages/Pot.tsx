@@ -230,6 +230,11 @@ export default function PotPage() {
               : ''}
             {' · '}recebe: {houseRecipient.displayName}
           </p>
+          <p className="mt-2 text-xs">
+            <Link to="/cofre" className="font-medium text-violet-700 underline">
+              Abrir o Cofre da Casa →
+            </Link>
+          </p>
           </div>
         </div>
       </div>
@@ -329,8 +334,9 @@ export default function PotPage() {
               {busy ? 'Depositando na devnet…' : 'Depositar no pote'}
             </button>
             <p className="mt-2 text-xs text-slate-500">
-              O financiador paga as taxas em SOL de teste. Sem SOL? Peça um
-              airdrop gratuito na página{' '}
+              O financiador paga as taxas em SOL de teste. Sem SOL? Peça 1
+              SOL no faucet da Solana — o link está no cartão do membro na
+              página{' '}
               <Link to="/familia" className="font-medium text-violet-700 underline">
                 Família
               </Link>
@@ -452,7 +458,9 @@ export default function PotPage() {
                       ? 'Depósito'
                       : ev.type === 'house'
                         ? 'Repasse à casa'
-                        : 'Pagamento'}
+                        : ev.type === 'vault'
+                          ? 'Cofre da casa'
+                          : 'Pagamento'}
                   </span>
                   {ev.memberName ? ` · ${ev.memberName}` : ''}
                   {ev.note ? ` · ${ev.note}` : ''}

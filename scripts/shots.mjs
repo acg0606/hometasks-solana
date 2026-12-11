@@ -120,6 +120,58 @@ await shot('03-pote.png', `${BASE}/pote`);
 await shot('04-personagens.png', `${BASE}/personagens`);
 await shot('05-defi.png', `${BASE}/defi`);
 
+// Cofre: injeta uma proposta pendente + posição de exemplo no estado
+// guardado (só para a captura de documentação — não é dado do app) e
+// fotografa a página. O saldo do cofre na captura (5,20 HTUSD) é o
+// valor injetado para a foto, não um saldo real da devnet.
+await shot('07-cofre.png', `${BASE}/cofre`, async () => {
+  await page.evaluate(() => {
+    const KEY = 'hometasks-solana-v1';
+    const raw = window.localStorage.getItem(KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    const now = Date.now();
+    parsed.state.pot = { ...parsed.state.pot, houseBalanceUSDC: 5.2 };
+    parsed.state.vaultPositions = [
+      {
+        id: 'shot-pos-1',
+        proposalId: 'shot-vault-1',
+        kind: 'lst-jitosol',
+        label: 'JitoSOL — liquid staking (Jito)',
+        investedHTUSD: 1.5,
+        solAmount: 0.026,
+        entrySolUSD: 57,
+        apy: 0.0538,
+        createdAt: new Date(now - 2 * 3600 * 1000).toISOString(),
+        simulated: true,
+      },
+    ];
+    parsed.state.vaultProposals = [
+      {
+        id: 'shot-vault-1',
+        kind: 'invest',
+        title: 'Investir 2,00 HTUSD em JitoSOL',
+        proposerId: 'demo-mae',
+        proposerName: 'Mãe',
+        createdAt: new Date(now - 3600 * 1000).toISOString(),
+        deadlineAt: new Date(now + 11 * 3600 * 1000).toISOString(),
+        voterIds: ['demo-mae', 'demo-pai', 'demo-filha', 'demo-filho'],
+        approvals: [
+          { memberId: 'demo-mae', approvedAt: new Date(now - 3600 * 1000).toISOString() },
+          { memberId: 'demo-pai', approvedAt: new Date(now - 1800 * 1000).toISOString() },
+        ],
+        status: 'pending',
+        investmentKind: 'lst-jitosol',
+        amountHTUSD: 2,
+      },
+    ];
+    window.localStorage.setItem(KEY, JSON.stringify(parsed));
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await waitForApp();
+  await new Promise((r) => setTimeout(r, 800));
+});
+
 await browser.close();
 if (consoleErrors.length > 0) {
   console.log('ERROS DE CONSOLE/PÁGINA:');
