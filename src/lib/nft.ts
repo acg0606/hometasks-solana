@@ -149,9 +149,10 @@ function umiSignerForWeb3Keypair(umi: Umi, keypair: Keypair) {
 }
 
 /**
- * Garante SOL de teste suficiente na carteira. Tenta o airdrop do RPC e,
- * se o faucet do RPC estiver fechado, lança um erro em PT-BR orientando a
- * buscar SOL no faucet web (https://faucet.solana.com).
+ * Garante SOL de teste suficiente na carteira. Tenta o airdrop do RPC
+ * como best-effort (na prática o faucet do RPC da devnet está fechado,
+ * HTTP 410) e, se o saldo continuar baixo, lança um erro em PT-BR
+ * orientando a buscar SOL no faucet web (https://faucet.solana.com).
  */
 export async function ensureDevnetSol(
   connection: Connection,

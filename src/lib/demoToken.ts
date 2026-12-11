@@ -34,8 +34,10 @@ import {
   TOKEN_PROGRAM_ID,
 } from '@solana/spl-token';
 import type { PriceCache } from '../types';
+import { useStore } from '../store';
 import {
   encodeBase58,
+  faucetFundingMessage,
   getConnection,
   getSolBalance,
   keypairFromSecretBase58,
@@ -121,9 +123,11 @@ export function getStoredDemoMintAddress(): string | null {
 }
 
 /**
- * Garante SOL de teste na carteira do pote para taxas. Tenta um airdrop
- * de 1 SOL na devnet quando o saldo está baixo; se o airdrop falhar
- * (limite da devnet), lança erro em PT-BR.
+ * Garante SOL de teste na carteira do pote para taxas. Tenta o airdrop
+ * do RPC como best-effort (na prática o faucet do RPC da devnet está
+ * fechado, HTTP 410); se o saldo continuar baixo, lança erro em PT-BR
+ * orientando a financiar a carteira do pote no faucet web
+ * (https://faucet.solana.com) — nunca falha em silêncio.
  */
 export async function ensurePotSol(): Promise<void> {
   const pot = getPotWallet();
@@ -137,11 +141,18 @@ export async function ensurePotSol(): Promise<void> {
   try {
     await requestDevnetAirdrop(pot.publicKey.toBase58(), 1);
   } catch {
-    throw new Error(
-      'Não foi possível obter SOL de teste (airdrop) na devnet para a carteira do pote. ' +
-        'A devnet pode estar com o airdrop limitado — tente novamente em alguns minutos.',
-    );
+    // Airdrop do RPC fechado (410) — o erro abaixo é a orientação.
   }
+  try {
+    balance = await getSolBalance(pot.publicKey.toBase58());
+  } catch {
+    balance = 0;
+  }
+  if (balance >= POT_MIN_SOL) return;
+  throw new Error(
+    'A carteira do pote não tem SOL de teste suficiente para as taxas. ' +
+      faucetFundingMessage(pot.publicKey.toBase58()),
+  );
 }
 
 /**
@@ -300,6 +311,124 @@ export async function transferFromPot(
 }
 
 // ---------------------------------------------------------------------------
+// Cofre da Casa — transferência a partir da carteira da casa.
+// ---------------------------------------------------------------------------
+
+/**
+ * Keypair que assina os saques do cofre: a carteira do membro 'casa', se
+ * existir (é nela que os 10% de cada pagamento caem), senão a carteira
+ * dedicada da casa guardada no localStorage (mesma regra de lib/house.ts).
+ */
+export function getHouseSourceKeypair(): Keypair {
+  const houseMember = useStore
+    .getState()
+    .members.find((m) => m.role === 'casa');
+  if (houseMember?.walletSecretKeyBase58) {
+    return keypairFromSecretBase58(houseMember.walletSecretKeyBase58);
+  }
+  return getHouseWallet();
+}
+
+/** Quantos SOL de teste a carteira da casa tenta manter para taxas. */
+const HOUSE_MIN_SOL = 0.05;
+
+/**
+ * Garante SOL de teste na carteira da casa para as taxas do saque.
+ * Tenta o airdrop do RPC como best-effort (na prática o faucet do RPC
+ * da devnet está fechado, HTTP 410); se o saldo continuar baixo, lança
+ * erro em PT-BR orientando a financiar a carteira da casa no faucet web
+ * (https://faucet.solana.com) — nunca falha em silêncio.
+ */
+export async function ensureHouseSol(): Promise<void> {
+  const house = getHouseSourceKeypair();
+  let balance = 0;
+  try {
+    balance = await getSolBalance(house.publicKey.toBase58());
+  } catch {
+    balance = 0;
+  }
+  if (balance >= HOUSE_MIN_SOL) return;
+  try {
+    await requestDevnetAirdrop(house.publicKey.toBase58(), 1);
+  } catch {
+    // Airdrop do RPC fechado (410) — o erro abaixo é a orientação.
+  }
+  try {
+    balance = await getSolBalance(house.publicKey.toBase58());
+  } catch {
+    balance = 0;
+  }
+  if (balance >= HOUSE_MIN_SOL) return;
+  throw new Error(
+    'A carteira da casa não tem SOL de teste suficiente para as taxas. ' +
+      faucetFundingMessage(house.publicKey.toBase58()),
+  );
+}
+
+/**
+ * Transfere HTUSD da carteira da casa para um membro — o saque do Cofre
+ * da Casa, após aprovação unânime de todos os membros. Transação SPL
+ * real na devnet, com assinatura verificável no Solscan. O pagador das
+ * taxas é a própria carteira da casa.
+ */
+export async function transferFromHouse(
+  to: PublicKey,
+  amountHTUSD: number,
+): Promise<string> {
+  if (!Number.isFinite(amountHTUSD) || amountHTUSD <= 0) {
+    throw new Error('O valor do saque precisa ser maior que zero.');
+  }
+  const amountBase = Math.round(amountHTUSD * HTUSD_BASE);
+  if (amountBase <= 0) {
+    throw new Error('O valor é muito pequeno para sacar (mínimo 0,000001 HTUSD).');
+  }
+  await ensureHouseSol();
+  const connection: Connection = getConnection();
+  const house = getHouseSourceKeypair();
+  const mint = await getDemoMint();
+
+  const sourceAta = await getAssociatedTokenAddress(mint, house.publicKey);
+  let sourceBalance = 0n;
+  try {
+    const source = await getAccount(connection, sourceAta);
+    sourceBalance = source.amount;
+  } catch {
+    sourceBalance = 0n;
+  }
+  if (sourceBalance < BigInt(amountBase)) {
+    throw new Error(
+      `Saldo insuficiente na carteira da casa: há ${(Number(sourceBalance) / HTUSD_BASE).toFixed(2)} HTUSD ` +
+        `na devnet e o saque precisa de ${amountHTUSD.toFixed(2)} HTUSD.`,
+    );
+  }
+
+  const destAta = await getOrCreateAssociatedTokenAccount(
+    connection,
+    house,
+    mint,
+    to,
+  );
+
+  const tx = new Transaction().add(
+    createTransferInstruction(
+      sourceAta,
+      destAta.address,
+      house.publicKey,
+      BigInt(amountBase),
+      [],
+      TOKEN_PROGRAM_ID,
+    ),
+  );
+  const signature = await sendAndConfirmTransaction(
+    connection,
+    tx,
+    [house],
+    { commitment: 'confirmed' },
+  );
+  return signature;
+}
+
+// ---------------------------------------------------------------------------
 // API da página do Pote (depósito BRL → HTUSD)
 // ---------------------------------------------------------------------------
 
@@ -388,7 +517,7 @@ export interface FundPotResult {
  * transfere tudo para a Carteira do Pote. São duas transações SPL reais
  * na devnet, ambas com assinatura verificável no Solscan.
  * O financiador paga as taxas em SOL (devnet); sem SOL suficiente, o
- * erro orienta a pedir airdrop gratuito na página Família.
+ * erro orienta a pedir SOL de teste no faucet da Solana (página Família).
  */
 export async function fundPot(
   connection: Connection,
@@ -414,7 +543,8 @@ export async function fundPot(
   if (funderLamports < MIN_FUNDER_SOL * 1_000_000_000) {
     throw new Error(
       'O financiador não tem SOL suficiente na devnet para pagar as taxas. ' +
-        'Peça SOL de teste (airdrop gratuito) na página Família e tente novamente.',
+        'Peça 1 SOL de teste no faucet da Solana (o link está no cartão do ' +
+        'financiador, na página Família) e tente novamente.',
     );
   }
 
