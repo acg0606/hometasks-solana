@@ -194,7 +194,9 @@ export default function PotPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl bg-white p-4 shadow-sm sm:p-5">
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div className="h-2 bg-gradient-to-r from-emerald-400 to-teal-500" />
+          <div className="p-4 sm:p-5">
           <p className="flex items-center gap-1.5 text-sm font-medium text-slate-500">
             <Wallet className="h-4 w-4" aria-hidden /> Pote da família
           </p>
@@ -208,8 +210,11 @@ export default function PotPage() {
               ? `Saldo real na devnet (Carteira do Pote)${refreshing ? ' · atualizando…' : ''}`
               : 'Ainda sem depósito: o primeiro depósito cria o token HTUSD na devnet.'}
           </p>
+          </div>
         </div>
-        <div className="rounded-xl bg-white p-4 shadow-sm sm:p-5">
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div className="h-2 bg-gradient-to-r from-amber-400 to-orange-500" />
+          <div className="p-4 sm:p-5">
           <p className="flex items-center gap-1.5 text-sm font-medium text-slate-500">
             <Landmark className="h-4 w-4" aria-hidden /> Pote da casa (10%)
           </p>
@@ -225,6 +230,7 @@ export default function PotPage() {
               : ''}
             {' · '}recebe: {houseRecipient.displayName}
           </p>
+          </div>
         </div>
       </div>
 

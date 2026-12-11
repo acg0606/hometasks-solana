@@ -1,2 +1,33 @@
 @import "tailwindcss";
 @import "@solana/wallet-adapter-react-ui/styles.css";
+
+/* Identidade gamificada: animações suaves para os cartões e o pódio.
+   Nada de rede externa aqui — só CSS local. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.35s ease-out both;
+}
+
+.animate-float-slow {
+  animation: float-slow 3s ease-in-out infinite;
+}

@@ -104,6 +104,16 @@ await shot('01-home.png', `${BASE}/`, async () => {
     await el.click();
     await new Promise((r) => setTimeout(r, 1000));
   }
+  // Espera a cotação ao vivo chegar (a primeira busca no proxy pode
+  // demorar alguns segundos); sem isso a captura sai com o fallback.
+  await page
+    .waitForFunction(
+      () =>
+        document.body.textContent?.includes('atualizado agora mesmo') ||
+        document.body.textContent?.includes('atualizado há'),
+      { timeout: 20000 },
+    )
+    .catch(() => console.log('aviso: preços ao vivo não chegaram a tempo'));
 });
 await shot('02-tarefas.png', `${BASE}/tarefas`);
 await shot('03-pote.png', `${BASE}/pote`);

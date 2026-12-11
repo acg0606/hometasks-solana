@@ -51,6 +51,13 @@ npm run lint           # oxlint
 | **DeFi** | Opções de investimento **simuladas** para os saldos ganhos (staking SOL, empréstimo USDC, troca HTUSD→SOL, manter parado). |
 | **Histórico** | Linha do tempo das tarefas, com pagador, valores, fotos e links Solscan. |
 
+## Avatares e visual de jogo (11 Dec 2026)
+
+- **Gerador de avatar offline (`src/lib/avatar.ts`):** cada personagem nasce com um avatar SVG gerado localmente, sem nenhuma chamada de rede — fundo em gradiente, tom de pele, cabelo (6 estilos × 8 cores), olhos (4 estilos), acessório (óculos, coroa, fones, faixa) e roupa. Determinístico: a mesma semente gera sempre o mesmo avatar; sem semente salva, os traços derivam da carteira do membro.
+- **Criador de personagem (aba Família):** pré-visualização ao vivo, botão "Surpreenda-me" (gera traços aleatórios) e seletores de fundo, cabelo, olhos e acessório. A foto continua opcional — com foto, ela aparece no lugar do avatar. Membros existentes podem gerar outro avatar no cartão ("Gerar outro avatar").
+- **Identidade gamificada:** herói em gradiente na Início, pódio no ranking (1º/2º/3º com coroa), barras de progresso de XP até o próximo nível, selo de nível no avatar, chamas de sequência, cartões com faixa em gradiente, recompensa da tarefa em pílula dourada e selos de conquista como cartas colecionáveis.
+- **O avatar NÃO vai para o NFT:** o metadado do NFT de personagem continua o JSON estático (`public/nft/character.json`) com a imagem genérica — o Metaplex rejeita URIs com mais de 200 caracteres e um SVG em data-URI estouraria esse limite. Avatar e foto vivem só na interface, e as telas deixam isso claro. O fluxo de cunhagem não mudou.
+
 ## Como a API do CoinGecko é usada
 
 - **Endpoint (via proxy):** `GET /api/prices` → `GET https://pro-api.coingecko.com/api/v3/simple/price?ids=solana,usd-coin&vs_currencies=brl,usd`

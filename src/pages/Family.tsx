@@ -8,16 +8,18 @@ import {
   Camera,
   Check,
   Copy,
+  Dices,
   Download,
   ImagePlus,
   KeyRound,
   RotateCcw,
-  Users,
 } from 'lucide-react';
 import type { Member, MemberRole } from '../types';
 import { ROLE_LABELS } from '../types';
 import { STORAGE_KEY, useStore } from '../store';
 import MemberCard from '../components/MemberCard';
+import { AvatarCreator } from '../components/AvatarCreator';
+import { randomTraits, type AvatarTraits } from '../lib/avatar';
 
 const MAX_PHOTO_PX = 256;
 const MAX_PHOTO_BYTES = 500 * 1024;
@@ -65,6 +67,9 @@ export default function FamilyPage() {
 
   const [name, setName] = useState('');
   const [role, setRole] = useState<MemberRole>('filha');
+  const [avatarTraits, setAvatarTraits] = useState<AvatarTraits>(() =>
+    randomTraits(Math.floor(Math.random() * 1_000_000_000)),
+  );
   const [photoDataUrl, setPhotoDataUrl] = useState<string | undefined>();
   const [photoWarning, setPhotoWarning] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -113,10 +118,14 @@ export default function FamilyPage() {
       name: trimmed,
       role,
       photoDataUrl,
+      avatarTraits,
     });
     setJustCreated(member);
     setName('');
     setRole('filha');
+    setAvatarTraits(
+      randomTraits(Math.floor(Math.random() * 1_000_000_000)),
+    );
     setPhotoDataUrl(undefined);
     setPhotoWarning(null);
   };
@@ -241,7 +250,12 @@ export default function FamilyPage() {
 
       {/* Formulário de novo membro */}
       <section className="rounded-xl bg-white p-4 shadow-sm sm:p-5">
-        <h2 className="text-lg font-bold">Adicionar membro</h2>
+        <h2 className="text-lg font-bold">Criar personagem</h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Cada membro ganha um personagem com avatar próprio — gere um
+          aleatório ou monte o seu. A foto é opcional: com foto, ela aparece
+          no lugar do avatar.
+        </p>
         <form onSubmit={handleSubmit} className="mt-3 space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -283,9 +297,11 @@ export default function FamilyPage() {
             </div>
           </div>
 
+          <AvatarCreator traits={avatarTraits} onChange={setAvatarTraits} />
+
           <div>
             <span className="block text-sm font-medium text-slate-700">
-              Foto do personagem (opcional)
+              Foto do personagem (opcional — substitui o avatar)
             </span>
             <div className="mt-1 flex flex-wrap items-center gap-3">
               {photoDataUrl && (
@@ -357,9 +373,9 @@ export default function FamilyPage() {
 
           <button
             type="submit"
-            className="rounded-full bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
+            className="rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:from-violet-700 hover:to-fuchsia-700"
           >
-            Adicionar membro e criar carteira
+            Criar personagem e carteira
           </button>
           <p className="text-xs text-slate-500">
             Ao adicionar, uma carteira temporária de devnet é gerada na hora
@@ -370,20 +386,20 @@ export default function FamilyPage() {
 
       {/* Lista de membros */}
       {members.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
-          <Users
-            className="mx-auto h-8 w-8 text-slate-300"
+        <div className="rounded-2xl border-2 border-dashed border-violet-300 bg-gradient-to-br from-violet-50 to-fuchsia-50 p-6 text-center">
+          <Dices
+            className="mx-auto h-10 w-10 text-violet-400"
             aria-hidden
           />
-          <p className="mt-2 font-medium">Nenhum membro cadastrado ainda.</p>
-          <p className="mt-1 text-sm text-slate-500">
-            Cadastre alguém acima ou carregue a família de exemplo para testar
-            o fluxo.
+          <p className="mt-2 text-lg font-bold">Crie seu personagem!</p>
+          <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
+            Nenhum herói na casa ainda. Monte um avatar acima — ou carregue
+            a família de exemplo e veja o jogo começar.
           </p>
           <button
             type="button"
             onClick={seedDemoFamily}
-            className="mt-4 rounded-full bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
+            className="mt-4 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:from-violet-700 hover:to-fuchsia-700"
           >
             Carregar família de exemplo
           </button>

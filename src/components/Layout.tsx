@@ -29,10 +29,15 @@ export default function Layout() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Banner />
       <header className="border-b border-slate-200 bg-white">
+        <div className="h-1.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-400" />
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
-            <Coins className="h-6 w-6 text-violet-600" aria-hidden />
-            <span className="text-lg font-bold">HomeTasks Solana</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-sm">
+              <Coins className="h-5 w-5 text-white" aria-hidden />
+            </span>
+            <span className="bg-gradient-to-r from-violet-700 via-fuchsia-600 to-amber-500 bg-clip-text text-lg font-extrabold text-transparent">
+              HomeTasks Solana
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <PriceTicker />
