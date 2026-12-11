@@ -7,6 +7,8 @@ import { useStore } from '../store';
 import type { Member, Task } from '../types';
 import { solscanAccountUrl, solscanTxUrl } from '../lib/solana';
 import { nftImageUrl, truncateAddress } from '../lib/nft';
+import { MemberImage } from './Avatar';
+import { XpBar } from './XpBar';
 
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -64,29 +66,21 @@ function MintLinks({ mint, tx }: { mint: string; tx?: string }) {
 
 function CharacterCard({ member }: { member: Member }) {
   return (
-    <article className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-      {member.photoDataUrl ? (
-        <img
-          src={member.photoDataUrl}
-          alt={`Foto de ${member.name}`}
-          className="h-16 w-16 shrink-0 rounded-xl object-cover"
-        />
-      ) : (
-        <img
-          src={nftImageUrl('character')}
-          alt="Personagem HomeTasks"
-          className="h-16 w-16 shrink-0 rounded-xl object-cover"
-        />
-      )}
+    <article className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div className="h-2 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-400" />
+      <div className="flex gap-3 p-3">
+      <div className="relative shrink-0">
+        <MemberImage member={member} size={76} className="shadow-md ring-2 ring-violet-100" />
+        <span className="absolute -right-1 -bottom-1 flex h-7 min-w-7 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-1 text-xs font-bold text-white shadow">
+          {member.level}
+        </span>
+      </div>
       <div className="min-w-0 flex-1 space-y-1">
         <h3 className="flex items-center gap-1.5 font-semibold">
-          <Sparkles className="h-4 w-4 text-violet-600" aria-hidden />
+          <Sparkles className="h-4 w-4 shrink-0 text-violet-600" aria-hidden />
           {member.name} — Personagem HomeTasks
         </h3>
-        <p className="text-xs text-slate-500">
-          Nível {member.level} · {member.xp} XP · sequência de{' '}
-          {member.streak} dia(s)
-        </p>
+        <XpBar xp={member.xp} level={member.level} />
         <p className="text-xs text-slate-500">
           Dono: <CopyButton text={member.walletPublicKey} label="carteira" />
         </p>
@@ -94,29 +88,43 @@ function CharacterCard({ member }: { member: Member }) {
           <MintLinks mint={member.characterMint} tx={member.characterMintTx} />
         ) : null}
       </div>
+      </div>
     </article>
   );
 }
 
 function BadgeCard({ task, ownerName }: { task: Task; ownerName: string }) {
   return (
-    <article className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-      <img
-        src={nftImageUrl('badge')}
-        alt="Selo de tarefa concluída"
-        className="h-16 w-16 shrink-0 rounded-xl object-cover"
-      />
+    <article className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-amber-200">
+      <div className="h-2 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400" />
+      <div className="flex gap-3 p-3">
+      <div className="relative shrink-0">
+        <img
+          src={nftImageUrl('badge')}
+          alt="Selo de tarefa concluída"
+          className="h-16 w-16 rounded-2xl object-cover ring-2 ring-amber-100"
+        />
+        <span className="absolute -right-1 -bottom-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow">
+          <Award className="h-3.5 w-3.5" aria-hidden />
+        </span>
+      </div>
       <div className="min-w-0 flex-1 space-y-1">
         <h3 className="flex items-center gap-1.5 font-semibold">
-          <Award className="h-4 w-4 text-amber-500" aria-hidden />
+          <Award className="h-4 w-4 shrink-0 text-amber-500" aria-hidden />
           Tarefa Concluída: {task.title}
         </h3>
         <p className="text-xs text-slate-500">
-          Selo de {ownerName} · R$ {task.rewardBRL.toFixed(2).replace('.', ',')}
+          Selo de conquista de {ownerName} · R${' '}
+          {task.rewardBRL.toFixed(2).replace('.', ',')}
         </p>
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+          <Award className="h-3 w-3" aria-hidden />
+          Conquista desbloqueada
+        </span>
         {task.badgeMint ? (
           <MintLinks mint={task.badgeMint} tx={task.badgeMintTx} />
         ) : null}
+      </div>
       </div>
     </article>
   );

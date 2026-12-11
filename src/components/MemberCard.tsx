@@ -7,11 +7,13 @@ import {
   BadgeCheck,
   Check,
   Copy,
+  Dices,
   Download,
   Droplets,
   ExternalLink,
   Eye,
   EyeOff,
+  Flame,
   KeyRound,
   RefreshCw,
   Trash2,
@@ -20,6 +22,9 @@ import {
 import type { Member } from '../types';
 import { ROLE_LABELS } from '../types';
 import { useStore } from '../store';
+import { MemberImage } from './Avatar';
+import { XpBar } from './XpBar';
+import { randomTraits } from '../lib/avatar';
 import {
   generateDemoWallet,
   getSolBalance,
@@ -53,15 +58,6 @@ async function copyText(text: string): Promise<boolean> {
       return false;
     }
   }
-}
-
-function initials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? '')
-    .join('');
 }
 
 interface MemberCardProps {
@@ -202,23 +198,25 @@ export default function MemberCard({
     URL.revokeObjectURL(url);
   };
 
+  const handleRerollAvatar = () => {
+    updateMember(member.id, {
+      avatarTraits: randomTraits(
+        Math.floor(Math.random() * 1_000_000_000),
+      ),
+    });
+  };
+
   return (
-    <article className="rounded-xl bg-white p-4 shadow-sm">
+    <article className="animate-pop overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div className="h-2 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-400" />
+      <div className="p-4">
       <div className="flex items-start gap-3">
-        {member.photoDataUrl ? (
-          <img
-            src={member.photoDataUrl}
-            alt={`Foto de ${member.name}`}
-            className="h-14 w-14 shrink-0 rounded-full object-cover"
-          />
-        ) : (
-          <div
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-violet-100 text-lg font-bold text-violet-700"
-            aria-hidden
-          >
-            {initials(member.name)}
-          </div>
-        )}
+        <div className="relative shrink-0">
+          <MemberImage member={member} size={72} className="ring-2 ring-violet-100" />
+          <span className="absolute -right-1 -bottom-1 flex h-7 min-w-7 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-1 text-xs font-bold text-white shadow">
+            {member.level}
+          </span>
+        </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="truncate text-base font-bold">{member.name}</h3>
@@ -234,17 +232,30 @@ export default function MemberCard({
                 Aprovador
               </span>
             )}
+            {member.streak > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800">
+                <Flame className="h-3.5 w-3.5" aria-hidden />
+                {member.streak} {member.streak === 1 ? 'dia' : 'dias'}
+              </span>
+            )}
           </div>
-          <p className="mt-0.5 text-sm text-slate-600">
-            Nível {member.level} · {member.xp} XP · sequência de{' '}
-            {member.streak} {member.streak === 1 ? 'dia' : 'dias'}
-          </p>
-          <p className="mt-0.5 text-sm text-slate-600">
+          <XpBar xp={member.xp} level={member.level} className="mt-2" />
+          <p className="mt-2 text-sm text-slate-600">
             Já ganhou:{' '}
             <span className="font-semibold text-slate-900">
               {earnedUSDC.toFixed(2)} USDC
             </span>
           </p>
+          {!member.photoDataUrl && (
+            <button
+              type="button"
+              onClick={handleRerollAvatar}
+              className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-violet-600 hover:text-violet-800"
+            >
+              <Dices className="h-3.5 w-3.5" aria-hidden />
+              Gerar outro avatar
+            </button>
+          )}
         </div>
         <button
           type="button"
@@ -401,6 +412,7 @@ export default function MemberCard({
             </div>
           )}
         </div>
+      </div>
       </div>
     </article>
   );

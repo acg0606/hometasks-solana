@@ -178,10 +178,10 @@ export default function TaskCard({
       </div>
 
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
-        <span className="inline-flex items-center gap-1">
-          <Coins className="h-4 w-4 text-violet-600" aria-hidden />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 px-3 py-1 text-sm font-bold text-amber-950 shadow-sm">
+          <Coins className="h-4 w-4" aria-hidden />
           {formatBRL(task.rewardBRL)} · {task.rewardUSDC.toFixed(2)} HTUSD
-          <span className="text-xs text-slate-400">(USDC de demonstração)</span>
+          <span className="text-xs font-medium text-amber-900/70">(USDC de demonstração)</span>
         </span>
         <span className="inline-flex items-center gap-1">
           <Clock className="h-4 w-4" aria-hidden />
