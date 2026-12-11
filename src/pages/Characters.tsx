@@ -213,7 +213,8 @@ export default function CharactersPage() {
                       </button>
                       <p className="text-xs text-slate-500">
                         Custa ~0,05 SOL de teste (devnet). Se a carteira não
-                        tiver saldo, o app tenta o airdrop automático.
+                        tiver saldo, peça 1 SOL no faucet da Solana — o
+                        airdrop automático do RPC da devnet está fechado.
                       </p>
                       {state.error ? (
                         <div className="space-y-2 rounded-xl bg-red-50 p-3 text-sm text-red-800">
