@@ -30,7 +30,7 @@ carrega a família de exemplo.
 5. Clicar em **"ver no Solscan"** nos dois links (cunhagem e transferência) para conferir na cadeia.
 6. O saldo do pote passa a mostrar o valor real lido da devnet, com equivalentes em BRL e SOL (CoinGecko).
 
-> Se o depósito falhar por falta de SOL de teste: ir em **Família**, clicar no airdrop do membro financiador (1 SOL). Se o airdrop do RPC estiver fechado (HTTP 410), pedir 1 SOL em https://faucet.solana.com para o endereço da carteira do membro (o endereço aparece no cartão do membro) e tentar de novo.
+> Se o depósito falhar por falta de SOL de teste: ir em **Família** e, no cartão do membro financiador, clicar em **"Pedir SOL no faucet"** (abre https://faucet.solana.com): copiar o endereço da carteira do membro, colar no faucet, pedir 1 SOL de teste e voltar ao app para atualizar o saldo. O airdrop automático do RPC está fechado (HTTP 410) — o botão "Tentar airdrop automático" é só um best-effort e falha mostrando a mesma orientação.
 
 ### 3. Tarefas — criar, assumir, concluir com fotos e aprovar (60 s)
 
@@ -47,7 +47,7 @@ carrega a família de exemplo.
 1. Aba **Personagens**.
 2. No cartão de um membro com SOL de teste, clicar em **"Criar NFT do personagem"**.
    - O NFT é cunhado na devnet (Metaplex) e aparece com mint + transação no Solscan.
-   - **Atenção — bloqueador conhecido:** a cunhagem precisa de ~0,05 SOL de teste na carteira do membro. O airdrop automático do RPC está fechado (HTTP 410); é preciso pedir SOL em https://faucet.solana.com para o endereço da carteira dele (ver "NFT: o que falta" no README) ou transferir SOL de teste de outro membro da demo. Sem SOL, o app mostra o erro em PT-BR e o link do faucet — **nada é inventado**: sem SOL, não há mint. (Na gravação v2, o Filho tinha 0 SOL e foi financiado com 0,1 SOL de teste da Filha, na devnet — tx `4JDpjbf2vQKXumivAfpyvM2LXTqzCfNXZLYEfMTjdWVHbZKZf34a1stC4LQhAq9oQS1dD6g4EBc9bFMURZ6c2xHx`.)
+   - **Atenção — bloqueador conhecido:** a cunhagem precisa de ~0,05 SOL de teste na carteira do membro. O airdrop automático do RPC está fechado (HTTP 410); é preciso pedir 1 SOL em https://faucet.solana.com para o endereço da carteira dele — o cartão do membro, na página Família, tem o botão "Pedir SOL no faucet" com a orientação — ou transferir SOL de teste de outro membro da demo. Sem SOL, o app mostra o erro em PT-BR e o link do faucet — **nada é inventado**: sem SOL, não há mint. (Na gravação v2, o Filho tinha 0 SOL e foi financiado com 0,1 SOL de teste da Filha, na devnet — tx `4JDpjbf2vQKXumivAfpyvM2LXTqzCfNXZLYEfMTjdWVHbZKZf34a1stC4LQhAq9oQS1dD6g4EBc9bFMURZ6c2xHx`.)
 3. O **selo da tarefa** é cunhado automaticamente após a aprovação do passo 3 (mesma regra de SOL). Se a cunhagem do selo falhar, o pagamento **não** é desfeito: aparece o aviso *"Pagamento feito, selo NFT pendente — tente novamente"* com botão de tentar de novo.
 4. Aba **Personagens**, seção **"Selos de tarefas concluídas"**, mostra o selo com links do Solscan.
 
