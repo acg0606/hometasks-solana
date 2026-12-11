@@ -8,6 +8,7 @@ import {
   Sparkles,
   TrendingUp,
   Users,
+  Vault,
   Wallet,
 } from 'lucide-react';
 import Banner from './Banner';
@@ -18,6 +19,7 @@ const TABS = [
   { to: '/familia', label: 'Família', icon: Users },
   { to: '/tarefas', label: 'Tarefas', icon: ListChecks },
   { to: '/pote', label: 'Pote', icon: Wallet },
+  { to: '/cofre', label: 'Cofre', icon: Vault },
   { to: '/personagens', label: 'Personagens', icon: Sparkles },
   { to: '/defi', label: 'DeFi', icon: TrendingUp },
   { to: '/historico', label: 'Histórico', icon: History },

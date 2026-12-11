@@ -26,6 +26,8 @@ import { MemberImage } from './Avatar';
 import { XpBar } from './XpBar';
 import { randomTraits } from '../lib/avatar';
 import {
+  FAUCET_URL,
+  faucetFundingMessage,
   generateDemoWallet,
   getSolBalance,
   requestDevnetAirdrop,
@@ -126,22 +128,20 @@ export default function MemberCard({
     }
   };
 
+  // Tentativa best-effort do airdrop automático do RPC — na prática o
+  // faucet do RPC da devnet está fechado (HTTP 410) e esta chamada
+  // falha; o caminho principal é o faucet web (botão ao lado). Em caso
+  // de falha, a mensagem orienta para o faucet com o endereço.
   const handleAirdrop = async () => {
     setAirdropState({ status: 'loading' });
     try {
       const tx = await requestDevnetAirdrop(member.walletPublicKey, 1);
       setAirdropState({ status: 'ok', tx });
       await refreshBalance();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      const rateLimited =
-        /429|rate limit|too many|faucet/i.test(msg) ||
-        /airdrop/i.test(msg);
+    } catch {
       setAirdropState({
         status: 'error',
-        message: rateLimited
-          ? 'A torneira da devnet está ocupada no momento (limite de pedidos). Aguarde alguns minutos e tente de novo — nenhum valor foi perdido.'
-          : 'Não foi possível pedir SOL de teste agora. Verifique a conexão e tente de novo em instantes.',
+        message: faucetFundingMessage(member.walletPublicKey),
       });
     }
   };
@@ -321,16 +321,25 @@ export default function MemberCard({
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             Ver no Solscan
           </a>
+          <a
+            href={FAUCET_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-700"
+          >
+            <Droplets className="h-3.5 w-3.5" aria-hidden />
+            Pedir SOL no faucet (devnet)
+          </a>
           <button
             type="button"
             onClick={() => void handleAirdrop()}
             disabled={airdropState.status === 'loading'}
-            className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
+            title="Tentativa automática pelo RPC — o faucet do RPC da devnet está fechado (HTTP 410), então na prática falha; use o faucet web acima."
+            className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
           >
-            <Droplets className="h-3.5 w-3.5" aria-hidden />
             {airdropState.status === 'loading'
-              ? 'Pedindo SOL…'
-              : 'Airdrop 1 SOL (devnet)'}
+              ? 'Tentando airdrop…'
+              : 'Tentar airdrop automático'}
           </button>
           <button
             type="button"
@@ -342,6 +351,14 @@ export default function MemberCard({
             Gerar nova carteira
           </button>
         </div>
+
+        <p className="mt-2 text-xs text-slate-500">
+          Sem SOL de teste? Clique em{' '}
+          <strong className="text-slate-700">Pedir SOL no faucet</strong>,
+          copie o endereço acima, cole no faucet, peça 1 SOL de teste e
+          volte aqui para atualizar o saldo. O airdrop automático do RPC
+          da devnet está fechado — o faucet web é o caminho.
+        </p>
 
         {airdropState.status === 'ok' && (
           <p className="mt-2 text-xs text-emerald-700">
