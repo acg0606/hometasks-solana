@@ -35,3 +35,4 @@ demo/fund-these-addresses.txt
 *.njsproj
 *.sln
 *.sw?
+demo/.journey-profile/
