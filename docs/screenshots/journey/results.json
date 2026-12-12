@@ -1,0 +1,126 @@
+{
+  "ranAt": "2026-12-12T11:22:39.273Z",
+  "base": "http://127.0.0.1:5173/hometasks-solana",
+  "evidence": {
+    "txDoer": "https://solscan.io/tx/4qpwjY2BHHXUK7Sf8B1ktMkVcjenFFNFY91sVNXauzZCv3ZDjhD3euVkHaowoLD9Jh5HueeADrHq7ftsLALczVV7?cluster=devnet",
+    "txHouse": "https://solscan.io/tx/2BaxpjqXRZNtkhJd8HvZxQoTkgLkh8Kcrqn5Qkjr5K4Qd8Rmg76hJZN6zQkdkndS4Ss5oiSxVCZU3kacSwKtKFfn?cluster=devnet",
+    "badgeMint": "EUrzjkJ6hW2TbcSAEkz1Tn6j82HkQBF4HeDBpsHvE36e",
+    "badgeTx": "https://solscan.io/tx/2k8VwbLfZgtuV7scVY6HofLgg4cXfPJ9gj2zbqgstNac92zuCZzv5ZGjX9gmTxSKZkyFrWL6GgHxZ1VtdDFDvkYn?cluster=devnet",
+    "characterMint": "BEVsdvqsaSaRpmZhThFuqR4D92Hi7dtYt3Tpmc7xmBjE",
+    "characterTx": "https://solscan.io/tx/C9AEacgd6aw2TLuyXie5nBW4TYje7nNdCqZnDLooNirH43ogTH8GovB278XKcsSVJ4VZKpejXK7375SoTbC8ksc?cluster=devnet",
+    "withdrawTx": "https://solscan.io/tx/2wGxHcCaLm1CdQWmk7shnQu7tPnGKiJ5YAN13qJtQWSJQDZMyeRCaXJWGkvTsJFbchLdv9SSTK7dieeUUMRxt1Pk?cluster=devnet"
+  },
+  "results": [
+    {
+      "step": "0. financiamento disponível",
+      "pass": true,
+      "detail": "fontes somam 0.0285 SOL de teste (perfil retomável: só déficits são financiados): carteira de teste 0.0035; Mãe (perfil demo da gravação) 0.0050; Pai André (perfil demo da gravação) 0.0050; Filha (perfil demo da gravação) 0.0050; Filho (perfil demo da gravação) 0.0050; Pote da casa (perfil demo da gravação) 0.0000; carteira do pote (perfil demo da gravação) 0.0050"
+    },
+    {
+      "step": "1. família de exemplo + avatar (Surpreenda-me) + novo membro",
+      "pass": true,
+      "detail": "retomado: 6 membros já existiam (incl. Tia Lúcia); Filho XP 71"
+    },
+    {
+      "step": "2. financiar carteiras dos membros com SOL de teste (devnet)",
+      "pass": true,
+      "detail": "financiado: Pote da casa (casa) já tinha 0.0600 SOL; Filho (NFT personagem + badge) já tinha 0.1005 SOL; Mãe (financiadora) já tinha 0.0400 SOL; Pai André já tinha 0.0100 SOL; Filha já tinha 0.0100 SOL; Tia Lúcia já tinha 0.0100 SOL. Saldos on-chain: Pote da casa (casa) 0.0600 SOL; Filho (NFT personagem + badge) 0.1005 SOL; Mãe (financiadora) 0.0400 SOL; Pai André 0.0100 SOL; Filha 0.0100 SOL; Tia Lúcia 0.0100 SOL"
+    },
+    {
+      "step": "3. depósito de R$ 100 no pote",
+      "pass": true,
+      "detail": "retomado: pote já tinha 12.85 HTUSD on-chain; mint 4ACG11ND4JMqjxX629gKvQC2qZkrYifSJxdPbv7wQWaq"
+    },
+    {
+      "step": "4. criar tarefa R$ 20 (financiadora: Mãe)",
+      "pass": true,
+      "detail": "retomado: tarefa já existia, status completed, R$ 20 ≈ 3.67 HTUSD"
+    },
+    {
+      "step": "5. Filho assume + fotos antes/depois + enviar para aprovação",
+      "pass": true,
+      "detail": "retomado: tarefa já estava completed com fotos antes/depois"
+    },
+    {
+      "step": "6. Mãe aprova → pagamento 90/10 real na devnet",
+      "pass": true,
+      "detail": "retomado: já paga; txs confirmadas; Filho 5.05 HTUSD, casa 0.45 HTUSD on-chain"
+    },
+    {
+      "step": "7. XP/nível/sequência/ranking após concluir",
+      "pass": true,
+      "detail": "Filho XP 71 → 71 (seed 45), nível 1, sequência 1 dia(s); ranking na home: visível"
+    },
+    {
+      "step": "8. NFT do personagem (Filho) + badge da tarefa",
+      "pass": true,
+      "detail": "personagem NFT BEVsdvqsaSaRpmZhThFuqR4D92Hi7dtYt3Tpmc7xmBjE (tx C9AEacgd6aw2TLuyXie5nBW4TYje7nNdCqZnDLooNirH43ogTH8GovB278XKcsSVJ4VZKpejXK7375SoTbC8ksc, conta on-chain ok); badge EUrzjkJ6hW2TbcSAEkz1Tn6j82HkQBF4HeDBpsHvE36e (tx 2k8VwbLfZgtuV7scVY6HofLgg4cXfPJ9gj2zbqgstNac92zuCZzv5ZGjX9gmTxSKZkyFrWL6GgHxZ1VtdDFDvkYn)"
+    },
+    {
+      "step": "9. Cofre: proposta de investimento JitoSOL + aprovação unânime",
+      "pass": true,
+      "detail": "retomado: proposta pendente aprovada por 5/5 e executada; posição JitoSOL undefined HTUSD; cofre 0.35 HTUSD"
+    },
+    {
+      "step": "10. Cofre: proposta de saque + aprovação unânime → transferência real",
+      "pass": true,
+      "detail": "retomado: saque já executado (\"Sacar 0,10 HTUSD para Filho — pagar conta de luz\"), tx 2wGxHcCaLm1CdQWmk7shnQu7tPnGKiJ5YAN13qJtQWSJQDZMyeRCaXJWGkvTsJFbchLdv9SSTK7dieeUUMRxt1Pk confirmada; cofre 0.35 HTUSD"
+    },
+    {
+      "step": "11. Cofre: proposta expirada (janela de 12h vencida)",
+      "pass": true,
+      "detail": "proposta com deadline vencido (injetada via localStorage, sem alterar código) aparece como \"Expirada\" e não executou"
+    },
+    {
+      "step": "12. DeFi + preços (live ou fallback rotulado)",
+      "pass": true,
+      "detail": "DeFi renderiza com rótulo de simulação; preços: cotação de referência (offline) — fallback rotulado, proxy sem chave Pro"
+    },
+    {
+      "step": "13. erros de console/página",
+      "pass": true,
+      "detail": "zero erros do app (112 ambientais do proxy/fallback, esperados sem chave Pro)"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "sourcesAfter": [
+    {
+      "name": "carteira de teste",
+      "address": "8A9V17umXg8apkBrBY39y2CqbXHBQY5WZdnPUWNkBgAp",
+      "balanceSolApprox": 0.0035
+    },
+    {
+      "name": "Mãe (perfil demo da gravação)",
+      "address": "8We5WHusGShKnBXKBbYadK6Swqb3TvBgte1NPVkJUsaA",
+      "balanceSolApprox": 0.005
+    },
+    {
+      "name": "Pai André (perfil demo da gravação)",
+      "address": "36KhCkfrPmoif21x5w59giyEZtwZBiCG1GhxYUjrDiaB",
+      "balanceSolApprox": 0.005
+    },
+    {
+      "name": "Filha (perfil demo da gravação)",
+      "address": "5mbrC6dm4jPPxpVBb3uT5rzEZSuXLc2SaGkt7yu2q4WL",
+      "balanceSolApprox": 0.005
+    },
+    {
+      "name": "Filho (perfil demo da gravação)",
+      "address": "9iUnfRLhG1b9ThKdSx3XrCioDRZCZeqSmkXcBrDVPuTj",
+      "balanceSolApprox": 0.005
+    },
+    {
+      "name": "Pote da casa (perfil demo da gravação)",
+      "address": "ua83FnSgRRH2JAejcEP4tFYMQDsmnwejVdqDRCeGBoa",
+      "balanceSolApprox": 0
+    },
+    {
+      "name": "carteira do pote (perfil demo da gravação)",
+      "address": "5PfzvffeLzHjHRNGSfAV1aMK1r8fiLhkEy7VjjLJM8Qs",
+      "balanceSolApprox": 0.005
+    }
+  ]
+}
