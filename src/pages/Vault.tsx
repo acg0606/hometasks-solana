@@ -649,9 +649,6 @@ export default function VaultPage() {
                 {formError && (
                   <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{formError}</p>
                 )}
-                {formSuccess && (
-                  <p className="rounded-lg bg-green-50 p-3 text-sm text-green-900">{formSuccess}</p>
-                )}
 
                 <button
                   type="submit"
@@ -668,6 +665,13 @@ export default function VaultPage() {
                   proposta expira sem executar.
                 </p>
               </form>
+            )}
+            {/* Fora do formulário: ele fecha ao criar, e a confirmação
+                precisa continuar visível para o usuário. */}
+            {formSuccess && (
+              <p className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-900">
+                {formSuccess}
+              </p>
             )}
           </section>
 
